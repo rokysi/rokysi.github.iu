@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colegio San Francisco - Portal Académico</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0f172a;
+            --secondary: #1e293b;
+            --accent: #f59e0b;
+            --accent-light: #fbbf24;
+            --text: #334155;
+            --text-light: #64748b;
+            --bg: #ffffff;
+            --bg-alt: #f8fafc;
+            --border: #e2e8f0;
+            --success: #10b981;
+            --error: #ef4444;
+            --warning: #f59e0b;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            background: var(--bg);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header con glassmorphism */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .btn {
+            padding: 0.7rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-size: 0.95rem;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(15, 23, 42, 0.2);
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-accent:hover {
+            background: var(--accent-light);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(245, 158, 11, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            min-height: calc(100vh - 80px);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(245, 158, 11, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(251, 191, 36, 0.1) 0%, transparent 50%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            color: white;
+            max-width: 700px;
+        }
+
+        .hero h1 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+            display: block;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            animation: fadeInUp 1s ease 0.4s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Auth Forms Container */
+        .auth-container {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s;
+        }
+
+        .auth-container.active {
+            display: flex;
+        }
+
+        .auth-box {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            max-width: 480px;
+            width: 90%;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            position: relative;
+            animation: slideUp 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .auth-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+            background: none;
+            border: none;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .auth-close:hover {
+            background: var(--bg-alt);
+            color: var(--primary);
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .auth-header h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .auth-header p {
+            color: var(--text-light);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text);
+            font-size: 0.9rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.9rem;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .password-toggle {
+            position: relative;
+        }
+
+        .password-toggle button {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-light);
+            font-size: 1.2rem;
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+            animation: slideDown 0.3s;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .alert-success {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #6ee7b7;
+        }
+
+        .alert-error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+        }
+
+        .alert-info {
+            background: #dbeafe;
+            color: #1e40af;
+            border: 1px solid #93c5fd;
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .auth-footer a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 0.8s ease-in-out infinite;
+            margin-right: 8px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* OTP Input especial */
+        .otp-input {
+            font-size: 2rem !important;
+            text-align: center;
+            letter-spacing: 1rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* Dashboard */
+        .dashboard {
+            display: none;
+            padding-top: 100px;
+            min-height: 100vh;
+            background: var(--bg-alt);
+        }
+
+        .dashboard.active {
+            display: block;
+        }
+
+        .dashboard-header {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .user-welcome {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .user-welcome h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        /* Gallery Grid */
+        .gallery-section {
+            margin-top: 3rem;
+        }
+
+        .gallery-section h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 2rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .gallery-item {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            height: 250px;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .gallery-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .password-requirements {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-top: 0.5rem;
+        }
+
+        .password-requirements ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .password-requirements li {
+            padding: 0.2rem 0;
+        }
+
+        .password-requirements li::before {
+            content: '✓ ';
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .auth-box {
+                padding: 2rem 1.5rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">San <span>Francisco</span></div>
+                <div class="nav-links" id="navLinks">
+                    <a href="#inicio">Inicio</a>
+                    <a href="#galeria">Galería</a>
+                    <a href="#" id="btnLogin">Iniciar Sesión</a>
+                    <button class="btn btn-accent" id="btnRegister">Registrarse</button>
+                </div>
+                <div class="nav-links" id="navLinksAuth" style="display: none;">
+                    <a href="#" id="userEmail"></a>
+                    <button class="btn btn-secondary" id="btnLogout">Cerrar Sesión</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="heroSection">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Educación de <span>Excelencia</span></h1>
+                <p>Formamos líderes íntegros con valores sólidos y preparación académica de primer nivel</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-accent" onclick="openRegister()">Comenzar Ahora</button>
+                    <button class="btn btn-secondary" onclick="openLogin()">Iniciar Sesión</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard (Hidden initially) -->
+    <section class="dashboard" id="dashboardSection">
+        <div class="container">
+            <div class="dashboard-header">
+                <div class="user-welcome">
+                    <div>
+                        <h2 id="welcomeName">Bienvenido</h2>
+                        <p id="welcomeEmail"></p>
+                    </div>
+                    <button class="btn btn-secondary" onclick="logout()">Cerrar Sesión</button>
+                </div>
+            </div>
+
+            <div class="gallery-section">
+                <h3>Galería del Colegio</h3>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <div class="gallery-placeholder">🏫 Edificio Principal</div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="gallery-placeholder">📚 Biblioteca</div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="gallery-placeholder">🔬 Laboratorios</div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="gallery-placeholder">⚽ Canchas Deportivas</div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="gallery-placeholder">🎭 Auditorio</div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="gallery-placeholder">💻 Sala de Cómputo</div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="gallery-placeholder">🎨 Aulas de Arte</div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="gallery-placeholder">🍽️ Cafetería</div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="gallery-placeholder">🌳 Áreas Verdes</div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="gallery-placeholder">🎓 Zona Académica</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Register Form -->
+    <div class="auth-container" id="registerContainer">
+        <div class="auth-box">
+            <button class="auth-close" onclick="closeRegister()">&times;</button>
+            <div class="auth-header">
+                <h2>Crear Cuenta</h2>
+                <p>Complete sus datos para registrarse</p>
+            </div>
+            <div id="registerAlert"></div>
+            <form id="registerForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="reg-nombre">Nombre</label>
+                        <input type="text" id="reg-nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-apellido">Apellido</label>
+                        <input type="text" id="reg-apellido" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="reg-email">Correo Electrónico</label>
+                    <input type="email" id="reg-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-password">Contraseña</label>
+                    <div class="password-toggle">
+                        <input type="password" id="reg-password" required>
+                        <button type="button" onclick="togglePassword('reg-password')">👁️</button>
+                    </div>
+                    <div class="password-requirements">
+                        <ul>
+                            <li>Mínimo 8 caracteres</li>
+                            <li>Una letra mayúscula</li>
+                            <li>Una letra minúscula</li>
+                            <li>Un número</li>
+                        </ul>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary" id="registerBtn" style="width: 100%;">
+                    Registrarse
+                </button>
+            </form>
+            <div class="auth-footer">
+                ¿Ya tienes cuenta? <a href="#" onclick="switchToLogin()">Iniciar Sesión</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- OTP Verification Form -->
+    <div class="auth-container" id="otpContainer">
+        <div class="auth-box">
+            <button class="auth-close" onclick="closeOTP()">&times;</button>
+            <div class="auth-header">
+                <h2>Verificar Email</h2>
+                <p>Ingrese el código de 6 dígitos enviado a su correo</p>
+            </div>
+            <div id="otpAlert"></div>
+            <form id="otpForm">
+                <div class="form-group">
+                    <label for="otp-code">Código de Verificación</label>
+                    <input type="text" id="otp-code" class="otp-input" maxlength="6" pattern="[0-9]{6}" required>
+                </div>
+                <button type="submit" class="btn btn-primary" id="otpBtn" style="width: 100%;">
+                    Verificar Código
+                </button>
+            </form>
+            <div class="auth-footer">
+                ¿No recibiste el código? <a href="#" onclick="resendOTP()">Reenviar</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Form -->
+    <div class="auth-container" id="loginContainer">
+        <div class="auth-box">
+            <button class="auth-close" onclick="closeLogin()">&times;</button>
+            <div class="auth-header">
+                <h2>Iniciar Sesión</h2>
+                <p>Ingrese sus credenciales</p>
+            </div>
+            <div id="loginAlert"></div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="login-email">Correo Electrónico</label>
+                    <input type="email" id="login-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Contraseña</label>
+                    <div class="password-toggle">
+                        <input type="password" id="login-password" required>
+                        <button type="button" onclick="togglePassword('login-password')">👁️</button>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary" id="loginBtn" style="width: 100%;">
+                    Iniciar Sesión
+                </button>
+            </form>
+            <div class="auth-footer">
+                <a href="#" onclick="switchToForgotPassword()">¿Olvidaste tu contraseña?</a><br>
+                ¿No tienes cuenta? <a href="#" onclick="switchToRegister()">Registrarse</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Forgot Password Form -->
+    <div class="auth-container" id="forgotContainer">
+        <div class="auth-box">
+            <button class="auth-close" onclick="closeForgot()">&times;</button>
+            <div class="auth-header">
+                <h2>Restablecer Contraseña</h2>
+                <p>Ingrese su email para recibir el código</p>
+            </div>
+            <div id="forgotAlert"></div>
+            <form id="forgotForm">
+                <div class="form-group">
+                    <label for="forgot-email">Correo Electrónico</label>
+                    <input type="email" id="forgot-email" required>
+                </div>
+                <button type="submit" class="btn btn-primary" id="forgotBtn" style="width: 100%;">
+                    Enviar Código
+                </button>
+            </form>
+            <div class="auth-footer">
+                <a href="#" onclick="switchToLogin()">Volver al inicio de sesión</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reset Password Form -->
+    <div class="auth-container" id="resetContainer">
+        <div class="auth-box">
+            <button class="auth-close" onclick="closeReset()">&times;</button>
+            <div class="auth-header">
+                <h2>Nueva Contraseña</h2>
+                <p>Ingrese el código y su nueva contraseña</p>
+            </div>
+            <div id="resetAlert"></div>
+            <form id="resetForm">
+                <div class="form-group">
+                    <label for="reset-code">Código de Verificación</label>
+                    <input type="text" id="reset-code" class="otp-input" maxlength="6" pattern="[0-9]{6}" required>
+                </div>
+                <div class="form-group">
+                    <label for="reset-password">Nueva Contraseña</label>
+                    <div class="password-toggle">
+                        <input type="password" id="reset-password" required>
+                        <button type="button" onclick="togglePassword('reset-password')">👁️</button>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary" id="resetBtn" style="width: 100%;">
+                    Restablecer Contraseña
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
